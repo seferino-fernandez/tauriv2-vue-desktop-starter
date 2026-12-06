@@ -5501,9 +5501,9 @@ dependencies = [
 
 [[package]]
 name = "tauri-plugin-pilot"
-version = "0.8.1"
+version = "0.8.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "cb1870e351e575443b98ad7e3df2530146fcfc78aa01eb6aacb252a1f8f38436"
+checksum = "33e18a51531ff548a2fd7a7503ec83803b462cde9b1d0cef804b4ce97ec4d57e"
 dependencies = [
  "core-foundation 0.10.1",
  "core-graphics 0.25.0",

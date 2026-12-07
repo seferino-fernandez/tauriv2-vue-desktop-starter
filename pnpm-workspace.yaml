@@ -1,6 +1,52 @@
 minimumReleaseAgeExcludePrune: true
 minimumReleaseAgeExclude:
   - tauri-plugin-fontgres-api@0.1.0
+  - "@oxfmt/binding-android-arm-eabi@0.82.0"
+  - "@oxfmt/binding-android-arm64@0.82.0"
+  - "@oxfmt/binding-darwin-arm64@0.82.0"
+  - "@oxfmt/binding-darwin-x64@0.82.0"
+  - "@oxfmt/binding-freebsd-x64@0.82.0"
+  - "@oxfmt/binding-linux-arm-gnueabihf@0.82.0"
+  - "@oxfmt/binding-linux-arm-musleabihf@0.82.0"
+  - "@oxfmt/binding-linux-arm64-gnu@0.82.0"
+  - "@oxfmt/binding-linux-arm64-musl@0.82.0"
+  - "@oxfmt/binding-linux-ppc64-gnu@0.82.0"
+  - "@oxfmt/binding-linux-riscv64-gnu@0.82.0"
+  - "@oxfmt/binding-linux-riscv64-musl@0.82.0"
+  - "@oxfmt/binding-linux-s390x-gnu@0.82.0"
+  - "@oxfmt/binding-linux-x64-gnu@0.82.0"
+  - "@oxfmt/binding-linux-x64-musl@0.82.0"
+  - "@oxfmt/binding-openharmony-arm64@0.82.0"
+  - "@oxfmt/binding-win32-arm64-msvc@0.82.0"
+  - "@oxfmt/binding-win32-ia32-msvc@0.82.0"
+  - "@oxfmt/binding-win32-x64-msvc@0.82.0"
+  - "@oxlint/binding-android-arm-eabi@1.97.0"
+  - "@oxlint/binding-android-arm64@1.97.0"
+  - "@oxlint/binding-darwin-arm64@1.97.0"
+  - "@oxlint/binding-darwin-x64@1.97.0"
+  - "@oxlint/binding-freebsd-x64@1.97.0"
+  - "@oxlint/binding-linux-arm-gnueabihf@1.97.0"
+  - "@oxlint/binding-linux-arm-musleabihf@1.97.0"
+  - "@oxlint/binding-linux-arm64-gnu@1.97.0"
+  - "@oxlint/binding-linux-arm64-musl@1.97.0"
+  - "@oxlint/binding-linux-ppc64-gnu@1.97.0"
+  - "@oxlint/binding-linux-riscv64-gnu@1.97.0"
+  - "@oxlint/binding-linux-riscv64-musl@1.97.0"
+  - "@oxlint/binding-linux-s390x-gnu@1.97.0"
+  - "@oxlint/binding-linux-x64-gnu@1.97.0"
+  - "@oxlint/binding-linux-x64-musl@1.97.0"
+  - "@oxlint/binding-openharmony-arm64@1.97.0"
+  - "@oxlint/binding-win32-arm64-msvc@1.97.0"
+  - "@oxlint/binding-win32-ia32-msvc@1.97.0"
+  - "@oxlint/binding-win32-x64-msvc@1.97.0"
+  - "@volar/language-core@2.4.33"
+  - "@volar/language-service@2.4.33"
+  - "@volar/source-map@2.4.33"
+  - "@volar/typescript@2.4.33"
+  - "@vue/language-core@3.4.1"
+  - oxfmt@0.82.0
+  - oxlint@1.97.0
+  - vue-tsc@3.4.1
 
 trustPolicy: no-downgrade
 trustPolicyExclude:
@@ -13,16 +59,22 @@ shellEmulator: true
 # Security fixes pending compatible releases of the parent tooling packages.
 overrides:
   # js-beautify and vue-metamorph still request vulnerable glob releases.
-  glob@>=9.0.0 <14.0.2: ^14.0.6
+  glob@>=9.0.0 <14.0.2: ^14.0.7
   # Older tooling ranges exclude the fixed minimatch major.
-  minimatch@>=7.0.0 <11.0.1: ^11.0.8
+  minimatch@>=7.0.0 <11.0.1: ^11.0.10
+  # postcss-styl (via shadcn-vue's vue-metamorph) still requests stylus 0.57, whose css and glob 7
+  # dependencies carry decode-uri-component and glob advisories; 0.64 drops both.
+  stylus@<0.64.0: ^0.64.0
   # oxfmt 0.35 pins a vulnerable worker pool.
   tinypool@<2.1.2: ^2.2.0
 
 allowBuilds:
   vue-demi: true
 
-onlyBuiltDependencies:
-  - "@tailwindcss/oxide"
-  - unrs-resolver
-  - vue-demi
+permissions:
+  "@cloudflare/oxlint-config":
+    skills: true
+skills:
+  dirs:
+    - .agents/skills
+    - .claude/skills

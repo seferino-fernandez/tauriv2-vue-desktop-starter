@@ -83,13 +83,14 @@ describe("loadKeybindingOverrides", () => {
   });
 
   it("deletes overrides of unknown commands, defaults, and shortcuts that are invalid or refused", () => {
-    for (const saved of [
+    const cases: Array<Record<string, string>> = [
       { notACommand: "Mod+KeyK" },
       { togglePanel: "Mod+KeyB" },
       { togglePanel: "Mod+" },
       { togglePanel: "KeyK" },
       { togglePanel: "Mod+KeyQ" },
-    ]) {
+    ];
+    for (const saved of cases) {
       expect(loadKeybindingOverrides(saved), JSON.stringify(saved)).toEqual({
         overrides: {},
         deleted: Object.keys(saved),

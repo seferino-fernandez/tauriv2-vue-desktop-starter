@@ -32,7 +32,7 @@ jobs:
       - name: Install pnpm, Node.js and Frontend Dependencies
         uses: pnpm/setup@v3
         with:
-          runtime: node@26.14.0
+          runtime: node@26.15.1
           cache: true
           require-lockfile: true
 

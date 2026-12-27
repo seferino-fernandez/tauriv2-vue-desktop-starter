@@ -2,10 +2,6 @@
 //!
 //! The app never checks on its own. When the user asks, the frontend calls [`check_for_update`];
 //! if they then choose to install, [`install_update`]; and once that has finished, [`restart_app`].
-#![expect(
-    clippy::unreachable,
-    reason = "`#[tauri::command]` expands each async command into code that uses `unreachable!`"
-)]
 
 use std::sync::{Mutex, PoisonError};
 

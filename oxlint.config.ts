@@ -32,6 +32,8 @@ export default defineConfig({
   },
   rules: {
     ...reactRulesOff,
+    // Frontend logs go through src/lib/log.ts; the preset leaves this rule off
+    "no-console": "error",
     // Narrowing DOM nodes and caught errors is what instanceof is for
     "@nkzw/no-instanceof": "off",
     // The stores call the command wrappers by the same names as their own actions

@@ -2,10 +2,6 @@
 //!
 //! Each one is a thin wrapper: it takes the managed pool and hands the work to the module above.
 //! Their names and argument keys (camelCase in JS) are mirrored by `src/lib/settings-commands.ts`.
-#![expect(
-    clippy::unreachable,
-    reason = "`#[tauri::command]` expands each command into code that uses `unreachable!`"
-)]
 
 use sqlx::SqlitePool;
 use tauri::{AppHandle, State};
